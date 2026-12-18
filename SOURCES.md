@@ -22,6 +22,7 @@ release, and the next run documents it. The refresh adds each version it documen
 **Never remove one**: the run would document that release again.
 
 <!-- release-ledger:start -->
+26.0.1
 26.0.0
 <!-- release-ledger:end -->
 
@@ -32,7 +33,7 @@ The automation was installed on 2026-12-18. The newest release in the release no
 **Released but not yet in the release notes.** These are left out of the ledger, so the first run
 documents them, oldest first. The refresh removes each line once it is documented.
 
-- `26.0.1` (26.0.1, 2026-10-21)
+*None. Every release up to 26.0.1 is documented.*
 
 The pages were **not** re-verified against the latest release at install. A full check does
 that, and runs only when someone asks for it (`run-refresh.sh --repo <name> --full`).
@@ -42,14 +43,21 @@ that, and runs only when someone asks for it (`run-refresh.sh --repo <name> --fu
 Rewritten by each weekly full check: doc-impacting changes on `develop` that no release
 contains yet. Early warning for writers, not documentation.
 
-*None recorded yet.*
+As of 2026-12-18 (26.0.1..origin/develop): no doc-impacting changes.
+
+- CON-3112: adds a pull-request vulnerability check to CI. Build only; no page affected.
 
 ## Delta history
 
 Newest first. One entry per release documented: the release, its previous release, the pages
 changed and the tickets behind them, and the tickets judged to have no doc impact.
 
-*None yet.*
+- **2026-12-18 — 26.0.1** (previous release 26.0.0). CON-2577 (resolve CVE GHSA-jr6h-r7vg-f9mc:
+  the INI-reading library was replaced). Doc impact: `DEBUG` in `Connector.config` is now
+  optional (off when omitted). Pages changed: `docs/installation.md` (`DEBUG` row; FAQ on a
+  missing `Connector.config` corrected to the connector's actual behavior, exit code 1; glossary
+  no longer says the file controls the display name), `docs/release-notes.md` (26.0.1 section).
+  No doc impact: version bump in build variables.
 
 ## Coverage
 
