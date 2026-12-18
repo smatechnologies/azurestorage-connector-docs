@@ -12,6 +12,16 @@ tags:
 
 ## 26
 
+### 26.0.1
+
+2026 October
+
+#### Fixes
+
+:white_check_mark: Resolved a security vulnerability in a third-party library that the connector uses to read `Connector.config`.
+
+:white_check_mark: The connector no longer fails when `Connector.config` does not contain a `DEBUG` setting; debug logging is off when the setting is omitted.
+
 ### 26.0.0
 
 The AzureStotage connector has been moved from the SMA Innovation Lab to fully supported within the Continuous Connector environment.

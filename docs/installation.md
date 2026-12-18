@@ -140,7 +140,7 @@ The connector reads its configuration from the `Connector.config` file in the in
 | Setting | What it does | Default | Notes |
 |---|---|---|---|
 | `NAME` | Display name for the connector instance | None | Informational only. The connector does not read this value |
-| `DEBUG` | Enables detailed debug logging | `OFF` | Set to `ON` to write verbose log output for troubleshooting |
+| `DEBUG` | Enables detailed debug logging | `OFF` | Set to `ON` to write verbose log output for troubleshooting. Starting with version 26.0.1, this setting is optional: if it is omitted, debug logging is off |
 | `[STORAGE ACCOUNTS]` | Section header | — | Present in the supplied `Connector.config`. See note below |
 | `STORAGE` | Named storage account entry | None | Present in the supplied `Connector.config`. See note below |
 
@@ -207,7 +207,7 @@ No. The connector is a command-line executable that OpCon starts on demand for e
 
 **What happens if Connector.config is missing?**
 
-The connector uses built-in defaults for all settings. The `Connector.config` file is only required if you need to change the connector name or enable debug logging.
+The connector stops and the job fails with exit code 1. The connector requires a `Connector.config` file in its installation directory.
 
 ## Glossary
 
@@ -217,4 +217,4 @@ The connector uses built-in defaults for all settings. The `Connector.config` fi
 
 **Encrypted global property** — A global property in OpCon whose value is stored in an encrypted format. The decrypted value is passed to jobs at runtime but is never displayed in plain text in the OpCon interface.
 
-**Connector.config** — The configuration file for the Azure Storage Connector. Located in the connector installation directory. Controls the connector display name and debug logging behavior.
+**Connector.config** — The configuration file for the Azure Storage Connector. Located in the connector installation directory. Controls debug logging behavior.
